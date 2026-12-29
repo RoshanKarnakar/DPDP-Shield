@@ -1,0 +1,45 @@
+                 CLIENT APPLICATIONS
+                         |
+              +----------+----------+
+              |                     |
+          Web App                IoT Devices
+              |                     |
+           REST API                MQTT
+              |                     |
+              +----------+----------+
+                         |
+                 FASTAPI GATEWAY
+                         |
+                Authentication
+                         |
+                  Rate Limiting
+                         |
+                  Privacy Engine
+                         |
+               PII Detection Engine
+                         |
+                Masking Engine
+                         |
+                  Policy Engine
+                         |
+              +----------+----------+
+              |                     |
+         ALLOWED REQUEST       BLOCKED REQUEST
+              |                     |
+         LLM ADAPTER           Audit Event
+              |
+       Ollama / External LLM
+              |
+        Masked Response
+              |
+        Client Application
+
+              DATABASE LAYER
+                     |
+          +----------+----------+
+          |          |          |
+       PostgreSQL  Redis    Audit Logs
+          |
+       Erasure Worker
+          |
+    Database / Cache / Index
