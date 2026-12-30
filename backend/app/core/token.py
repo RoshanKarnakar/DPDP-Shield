@@ -1,0 +1,26 @@
+
+from datetime import datetime, timedelta, timezone
+
+import jwt
+
+from app.core.config import settings
+
+
+def create_access_token(subject: str) -> str:
+    now = datetime.now(timezone.utc)
+
+    payload = {
+        "sub": subject,
+        "iat": now,
+        "exp": now + timedelta(
+            minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
+        ),
+    }
+
+    token = jwt.encode(
+        payload,
+        settings.JWT_SECRET_KEY,
+        algorithm=settings.JWT_ALGORITHM,
+    )
+
+    return token
