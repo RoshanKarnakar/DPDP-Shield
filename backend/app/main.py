@@ -5,6 +5,7 @@ from app.api.database import router as database_router
 from app.core.config import settings
 from app.api.auth import router as auth_router
 from app.api.admin import router as admin_router
+from app.api.pii import router as pii_router
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -55,4 +56,8 @@ app.include_router(
 app.include_router(
     admin_router,
     prefix=f"{settings.API_PREFIX}/admin",
+)
+app.include_router(
+    pii_router,
+    prefix=settings.API_PREFIX,
 )
