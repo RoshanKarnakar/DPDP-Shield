@@ -1,0 +1,523 @@
+{
+    "project": "DPDP Shield",
+    "report_type": "PII Detection Benchmark",
+    "generated_at": "2026-12-31T12:56:53.091874+00:00",
+    "dataset_summary": {
+        "total_samples": 26,
+        "total_ground_truth_entities": 17,
+        "total_predictions": 17
+    },
+    "overall_metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "true_positives": 17,
+        "false_positives": 0,
+        "false_negatives": 0
+    },
+    "per_entity_metrics": {
+        "PHONE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "true_positives": 4,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        "EMAIL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "true_positives": 4,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        "PAN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "true_positives": 3,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        "AADHAAR": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        "IFSC": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        "UPI_ID": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        "BANK_ACCOUNT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "true_positives": 3,
+            "false_positives": 0,
+            "false_negatives": 0
+        }
+    },
+    "sample_results": [
+        {
+            "sample_id": "phone_001",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "PHONE",
+                    "value": "9876543210",
+                    "start": 14,
+                    "end": 24
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "PHONE",
+                    "value": "9876543210",
+                    "start": 14,
+                    "end": 24
+                }
+            ]
+        },
+        {
+            "sample_id": "phone_002",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "PHONE",
+                    "value": "+91 9876543210",
+                    "start": 11,
+                    "end": 25
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "PHONE",
+                    "value": "+91 9876543210",
+                    "start": 11,
+                    "end": 25
+                }
+            ]
+        },
+        {
+            "sample_id": "email_001",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "EMAIL",
+                    "value": "ashutosh@example.com",
+                    "start": 16,
+                    "end": 36
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "EMAIL",
+                    "value": "ashutosh@example.com",
+                    "start": 16,
+                    "end": 36
+                }
+            ]
+        },
+        {
+            "sample_id": "email_002",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "EMAIL",
+                    "value": "help@company.in",
+                    "start": 19,
+                    "end": 34
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "EMAIL",
+                    "value": "help@company.in",
+                    "start": 19,
+                    "end": 34
+                }
+            ]
+        },
+        {
+            "sample_id": "pan_001",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "PAN",
+                    "value": "ABCPD1234F",
+                    "start": 5,
+                    "end": 15
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "PAN",
+                    "value": "ABCPD1234F",
+                    "start": 5,
+                    "end": 15
+                }
+            ]
+        },
+        {
+            "sample_id": "pan_002",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "PAN",
+                    "value": "ABCCD1234C",
+                    "start": 15,
+                    "end": 25
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "PAN",
+                    "value": "ABCCD1234C",
+                    "start": 15,
+                    "end": 25
+                }
+            ]
+        },
+        {
+            "sample_id": "aadhaar_001",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "AADHAAR",
+                    "value": "2345 6789 0124",
+                    "start": 9,
+                    "end": 23
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "AADHAAR",
+                    "value": "2345 6789 0124",
+                    "start": 9,
+                    "end": 23
+                }
+            ]
+        },
+        {
+            "sample_id": "ifsc_001",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "IFSC",
+                    "value": "SBIN0001234",
+                    "start": 11,
+                    "end": 22
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "IFSC",
+                    "value": "SBIN0001234",
+                    "start": 11,
+                    "end": 22
+                }
+            ]
+        },
+        {
+            "sample_id": "upi_001",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "UPI_ID",
+                    "value": "ashutosh@ybl",
+                    "start": 8,
+                    "end": 20
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "UPI_ID",
+                    "value": "ashutosh@ybl",
+                    "start": 8,
+                    "end": 20
+                }
+            ]
+        },
+        {
+            "sample_id": "bank_001",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "BANK_ACCOUNT",
+                    "value": "987654321012",
+                    "start": 16,
+                    "end": 28
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "BANK_ACCOUNT",
+                    "value": "987654321012",
+                    "start": 16,
+                    "end": 28
+                }
+            ]
+        },
+        {
+            "sample_id": "bank_002",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "BANK_ACCOUNT",
+                    "value": "1234567890123456",
+                    "start": 10,
+                    "end": 26
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "BANK_ACCOUNT",
+                    "value": "1234567890123456",
+                    "start": 10,
+                    "end": 26
+                }
+            ]
+        },
+        {
+            "sample_id": "multiple_001",
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "PHONE",
+                    "value": "9876543210",
+                    "start": 8,
+                    "end": 18
+                },
+                {
+                    "entity_type": "EMAIL",
+                    "value": "test@example.com",
+                    "start": 28,
+                    "end": 44
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "PHONE",
+                    "value": "9876543210",
+                    "start": 8,
+                    "end": 18
+                },
+                {
+                    "entity_type": "EMAIL",
+                    "value": "test@example.com",
+                    "start": 28,
+                    "end": 44
+                }
+            ]
+        },
+        {
+            "sample_id": "negative_001",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [],
+            "ground_truth": []
+        },
+        {
+            "sample_id": "negative_002",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [],
+            "ground_truth": []
+        },
+        {
+            "sample_id": "negative_003",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [],
+            "ground_truth": []
+        },
+        {
+            "sample_id": "hard_negative_001",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [],
+            "ground_truth": []
+        },
+        {
+            "sample_id": "hard_negative_002",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [],
+            "ground_truth": []
+        },
+        {
+            "sample_id": "hard_negative_003",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [],
+            "ground_truth": []
+        },
+        {
+            "sample_id": "hard_negative_004",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [],
+            "ground_truth": []
+        },
+        {
+            "sample_id": "hard_negative_005",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [],
+            "ground_truth": []
+        },
+        {
+            "sample_id": "hard_negative_006",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [],
+            "ground_truth": []
+        },
+        {
+            "sample_id": "hard_negative_007",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [],
+            "ground_truth": []
+        },
+        {
+            "sample_id": "hard_positive_001",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "PHONE",
+                    "value": "+91-9876543210",
+                    "start": 7,
+                    "end": 21
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "PHONE",
+                    "value": "+91-9876543210",
+                    "start": 7,
+                    "end": 21
+                }
+            ]
+        },
+        {
+            "sample_id": "hard_positive_002",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "EMAIL",
+                    "value": "test.user@example.in",
+                    "start": 7,
+                    "end": 27
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "EMAIL",
+                    "value": "test.user@example.in",
+                    "start": 7,
+                    "end": 27
+                }
+            ]
+        },
+        {
+            "sample_id": "hard_positive_003",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "PAN",
+                    "value": "ABCPD1234F",
+                    "start": 15,
+                    "end": 25
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "PAN",
+                    "value": "ABCPD1234F",
+                    "start": 15,
+                    "end": 25
+                }
+            ]
+        },
+        {
+            "sample_id": "hard_positive_004",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "predictions": [
+                {
+                    "entity_type": "BANK_ACCOUNT",
+                    "value": "123456789012",
+                    "start": 14,
+                    "end": 26
+                }
+            ],
+            "ground_truth": [
+                {
+                    "entity_type": "BANK_ACCOUNT",
+                    "value": "123456789012",
+                    "start": 14,
+                    "end": 26
+                }
+            ]
+        }
+    ]
+}
