@@ -26,7 +26,7 @@ def test_mask_multiple_entities():
     text = (
         "Phone: 9876543210, "
         "Email: rahul@example.com, "
-        "PAN: ABCDE1234F"
+        "PAN: ABCPD1234F"
     )
 
     result = mask_pii(text)
