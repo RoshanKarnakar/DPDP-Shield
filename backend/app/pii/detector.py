@@ -10,7 +10,10 @@ class PIIMatch(TypedDict):
     end: int
 
 
-# Verhoeff checksum multiplication table
+# ============================================================
+# AADHAAR VERHOEFF CHECKSUM
+# ============================================================
+
 D_TABLE = [
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
@@ -24,7 +27,6 @@ D_TABLE = [
     [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
 ]
 
-# Verhoeff permutation table
 P_TABLE = [
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
@@ -56,7 +58,10 @@ def is_valid_aadhaar_checksum(number: str) -> bool:
     return checksum == 0
 
 
-# Indian PII detection patterns
+# ============================================================
+# INDIAN PII DETECTION PATTERNS
+# ============================================================
+
 PII_PATTERNS = {
     "AADHAAR": re.compile(
         r"(?<!\d)(?:\d{4}[\s-]?){2}\d{4}(?!\d)"
@@ -91,14 +96,54 @@ PII_PATTERNS = {
         re.IGNORECASE,
     ),
 
-    # Bank account detection requires a banking context.
-    # Only the numeric account value is captured.
+    # Bank account detection requires banking context.
     "BANK_ACCOUNT": re.compile(
         r"(?i)\b(?:bank\s+)?(?:account|a/c|acct)"
         r"(?:\s+number)?\s*[:#-]?\s*"
         r"(\d{9,18})\b"
     ),
 }
+
+
+# ============================================================
+# CONTEXT-AWARE PERSON DETECTION
+# ============================================================
+
+PERSON_CONTEXT_PATTERN = re.compile(
+    r"""
+    (?:
+        \bmy\s+name\s+is\b
+        |
+        \bname\s*[:=-]
+        |
+        \bcontact(?:\s+person)?\s*[:=-]
+        |
+        \bcontact\s+(?=mr\.?|mrs\.?|ms\.?|miss|dr\.?)
+        |
+        \b(?:mr|mrs|ms|miss|dr)\.?
+    )
+    \s+
+    (
+        # Multiple initials followed by a full name.
+        (?:(?:[A-Z]\.?)\s+){1,3}
+        [A-Z][a-z]+(?:[-'][A-Za-z]+)*
+        (?:\s+[A-Z][a-z]*(?:[-'][A-Za-z]+)*){0,2}
+
+        |
+
+        # Regular Latin names.
+        [A-Z][a-z]+(?:[-'][A-Za-z]+)*
+        (?:\s+[A-Z][a-z]*(?:[-'][A-Za-z]+)*){1,2}
+
+        |
+
+        # Devanagari names.
+        [\u0900-\u097F]+
+        (?:\s+[\u0900-\u097F]+){1,2}
+    )
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
 
 
 # Lower number means higher detection priority.
@@ -110,8 +155,13 @@ ENTITY_PRIORITY = {
     "EMAIL": 5,
     "UPI_ID": 6,
     "IFSC": 7,
+    "PERSON": 8,
 }
 
+
+# ============================================================
+# PHONE NUMBER CONTEXT VALIDATION
+# ============================================================
 
 def has_non_phone_context(text: str, start: int) -> bool:
     """
@@ -150,6 +200,70 @@ def has_non_phone_context(text: str, start: int) -> bool:
     )
 
 
+# ============================================================
+# PERSON NAME VALIDATION
+# ============================================================
+
+def is_valid_person_name(value: str) -> bool:
+    """Validate contextual person-name candidates."""
+
+    name_parts = value.split()
+
+    if len(name_parts) < 2:
+        return False
+
+    for part in name_parts:
+
+        # Devanagari does not use uppercase/lowercase.
+        if any("\u0900" <= char <= "\u097F" for char in part):
+            continue
+
+        # Separate hyphenated components, but preserve apostrophes.
+        components = part.rstrip(".").split("-")
+
+        for component in components:
+
+            if not component:
+                return False
+
+            # Validate apostrophe-separated surnames.
+            if "'" in component:
+                apostrophe_parts = component.split("'")
+
+                if len(apostrophe_parts) != 2:
+                    return False
+
+                first, second = apostrophe_parts
+
+                if not (
+                    len(first) == 1
+                    and first.isupper()
+                    and second
+                    and second[0].isupper()
+                    and second[1:].islower()
+                ):
+                    return False
+
+                continue
+
+            # Allow single-letter initials.
+            if len(component) == 1 and component.isupper():
+                continue
+
+            # Validate normal name components.
+            if not (
+                component[0].isupper()
+                and component[1:].islower()
+            ):
+                return False
+
+    return True
+
+
+# ============================================================
+# MAIN PII DETECTOR
+# ============================================================
+
 def detect_pii(text: str) -> list[PIIMatch]:
     """
     Detect supported Indian PII entities.
@@ -157,6 +271,7 @@ def detect_pii(text: str) -> list[PIIMatch]:
     Aadhaar candidates must pass Verhoeff checksum.
     Bank account candidates require banking context.
     Phone candidates with known non-phone context are skipped.
+    Person names require explicit contextual indicators.
 
     Returns entity type, matched value and character positions.
     """
@@ -165,6 +280,28 @@ def detect_pii(text: str) -> list[PIIMatch]:
         raise TypeError("Input must be a string")
 
     matches: list[PIIMatch] = []
+
+    # --------------------------------------------------------
+    # PERSON DETECTION
+    # --------------------------------------------------------
+
+    for match in PERSON_CONTEXT_PATTERN.finditer(text):
+
+        value = match.group(1).strip()
+
+        if not is_valid_person_name(value):
+            continue
+
+        matches.append({
+            "entity_type": "PERSON",
+            "value": value,
+            "start": match.start(1),
+            "end": match.end(1),
+        })
+
+    # --------------------------------------------------------
+    # OTHER PII DETECTION
+    # --------------------------------------------------------
 
     for entity_type, pattern in PII_PATTERNS.items():
 
@@ -189,9 +326,8 @@ def detect_pii(text: str) -> list[PIIMatch]:
                     continue
 
             # Exclude numbers with known non-phone context.
-            if entity_type == "PHONE":
-                if has_non_phone_context(text, start):
-                    continue
+            if entity_type == "PHONE" and has_non_phone_context(text, start):
+                continue
 
             matches.append({
                 "entity_type": entity_type,
@@ -200,7 +336,10 @@ def detect_pii(text: str) -> list[PIIMatch]:
                 "end": end,
             })
 
-    # Sort by position, priority and match length.
+    # --------------------------------------------------------
+    # SORT AND REMOVE OVERLAPPING DETECTIONS
+    # --------------------------------------------------------
+
     matches.sort(
         key=lambda item: (
             item["start"],
@@ -209,7 +348,6 @@ def detect_pii(text: str) -> list[PIIMatch]:
         )
     )
 
-    # Remove overlapping detections.
     filtered: list[PIIMatch] = []
 
     for current in matches:
